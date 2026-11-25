@@ -13,12 +13,18 @@ import {
   BrainCircuit,
   Terminal,
   Blocks,
+  Bot,
+  Radio,
+  Sparkles,
+  Trophy,
 } from "lucide-react";
 import "./App.css";
 import { projects } from "./data/projects";
 import { journey } from "./data/journey";
+import { hackathons } from "./data/hackathons";
 
 const email = "kenchriski0@gmail.com";
+const githubUrl = "https://github.com/ChrisTechzard";
 const cvUrl = `${import.meta.env.BASE_URL}Christopher-Tettey-Omenyo-CV.pdf`;
 const profileImage = `${import.meta.env.BASE_URL}images/Chris.jpg`;
 
@@ -110,6 +116,16 @@ const skills = [
     name: "Emerging Technology",
     detail: "Blockchain development and new technologies",
   },
+  {
+    icon: Bot,
+    name: "Robotics",
+    detail: "Robot systems, automation and hands-on hardware work",
+  },
+  {
+    icon: Radio,
+    name: "IoT Systems",
+    detail: "Connected devices, sensors, microcontrollers and embedded projects",
+  },
 ];
 
 function App() {
@@ -119,6 +135,10 @@ function App() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       <header className="navbar">
         <a href="#home" className="logo" onClick={closeMenu}>
           CT<span>.</span>
@@ -138,6 +158,7 @@ function App() {
             "About",
             "Skills",
             "Projects",
+            "Hackathons",
             "Experience",
             "Journey",
             "Certifications",
@@ -162,7 +183,7 @@ function App() {
         </nav>
       </header>
 
-      <main>
+      <main id="main-content">
         {/* HERO */}
         <section className="hero section" id="home">
           <div className="hero-content">
@@ -188,8 +209,8 @@ function App() {
             <p className="hero-description">
               I'm Omenyo Christopher Tettey, a Computer Engineering student,
               developer and technology enthusiast exploring software
-              development, cybersecurity, artificial intelligence, IoT,
-              the systems shaping our future and more.
+              development, cybersecurity, artificial intelligence, robotics,
+              IoT systems, the technology shaping our future and more.
             </p>
 
             <div className="hero-buttons">
@@ -212,7 +233,7 @@ function App() {
 
             <div className="social-links">
               <a
-                href="https://github.com/ChrisTechzard"
+                href={githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -346,6 +367,14 @@ function App() {
               );
             })}
           </div>
+
+          <div className="open-to-learn">
+            <Sparkles size={20} aria-hidden="true" />
+            <p>
+              <strong>Open to all tech.</strong> If it's technology, I want to
+              learn it. Always ready to explore new fields, tools and ideas.
+            </p>
+          </div>
         </section>
 
         {/* PROJECTS */}
@@ -404,32 +433,79 @@ function App() {
               </article>
             ))}
           </div>
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="projects-more"
+          >
+            <CodeXml size={16} aria-hidden="true" /> See more projects on
+            GitHub <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </section>
+
+        {/* HACKATHONS */}
+        <section className="hackathons section" id="hackathons">
+          <div className="section-heading">
+            <p className="eyebrow">04 / COMPETE & BUILD</p>
+            <h2>
+              Hackathons & <span>wins.</span>
+            </h2>
+            <p className="section-intro">
+              Building under pressure, solving real problems and learning fast
+              with teams. More hackathons will be added as the journey goes on.
+            </p>
+          </div>
+
+          <div className="hackathon-list">
+            {hackathons.map((hackathon) => (
+              <article className="hackathon-card" key={hackathon.event}>
+                <div className="hackathon-icon">
+                  <Trophy size={32} aria-hidden="true" />
+                </div>
+
+                <div className="hackathon-details">
+                  <span className="hackathon-result">
+                    {hackathon.result} · {hackathon.event}
+                  </span>
+                  <h3>{hackathon.project}</h3>
+                  <p className="hackathon-place">
+                    {hackathon.place} <span>· {hackathon.date}</span>
+                  </p>
+                  <p className="hackathon-description">
+                    {hackathon.description}
+                  </p>
+
+                  <div className="hackathon-tags">
+                    {hackathon.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={hackathon.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hackathon-link"
+                  >
+                    {hackathon.linkLabel || "View on GitHub"}{" "}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* EXPERIENCE */}
         <section className="education section" id="experience">
           <div className="section-heading">
-            <p className="eyebrow">04 / MY JOURNEY</p>
+            <p className="eyebrow">05 / MY JOURNEY</p>
             <h2>
               Learning. Growing. <span>Building.</span>
             </h2>
           </div>
-          {/* MY JOURNEY */}
-<section className="journey-gallery section" id="journey">
-  <div className="section-heading">
-    <p className="eyebrow">05 / BEYOND THE CLASSROOM</p>
-    <h2>My life in <span>moments.</span></h2>
-    <p className="section-intro">
-      Events, experiences, places and milestones shaping my journey.
-    </p>
-  </div>
-
-  <div className="journey-gallery-grid">
-    {journey.map((item) => (
-      <JourneyCard item={item} key={`${item.date}-${item.title}`} />
-    ))}
-  </div>
-</section>
 
           <div className="journey-card">
             <div className="journey-marker"></div>
@@ -476,10 +552,29 @@ function App() {
           </div>
         </section>
 
+        {/* LIFE IN MOMENTS */}
+        <section className="journey-gallery section" id="journey">
+          <div className="section-heading">
+            <p className="eyebrow">06 / BEYOND THE CLASSROOM</p>
+            <h2>
+              My life in <span>moments.</span>
+            </h2>
+            <p className="section-intro">
+              Events, experiences, places and milestones shaping my journey.
+            </p>
+          </div>
+
+          <div className="journey-gallery-grid">
+            {journey.map((item) => (
+              <JourneyCard item={item} key={`${item.date}-${item.title}`} />
+            ))}
+          </div>
+        </section>
+
         {/* CERTIFICATIONS */}
         <section className="education section" id="certifications">
           <div className="section-heading">
-            <p className="eyebrow">05 / PROFESSIONAL DEVELOPMENT</p>
+            <p className="eyebrow">07 / PROFESSIONAL DEVELOPMENT</p>
             <h2>
               Certifications & <span>training.</span>
             </h2>
@@ -504,7 +599,7 @@ function App() {
 
         {/* CONTACT */}
         <section className="contact section" id="contact">
-          <p className="eyebrow">06 / LET'S CONNECT</p>
+          <p className="eyebrow">08 / LET'S CONNECT</p>
 
           <h2>
             Have an idea?
@@ -526,7 +621,7 @@ function App() {
 
           <div className="contact-socials">
             <a
-              href="https://github.com/ChrisTechzard"
+              href={githubUrl}
               target="_blank"
               rel="noreferrer"
             >

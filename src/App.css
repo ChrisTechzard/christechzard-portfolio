@@ -14,6 +14,22 @@
   overflow: hidden;
 }
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--green);
+  color: #10150d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 .navbar {
   width: 100%;
   min-height: 78px;
@@ -381,6 +397,32 @@
   color: var(--muted);
 }
 
+.open-to-learn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border: 1px dashed rgba(163, 255, 85, 0.35);
+  background: rgba(163, 255, 85, 0.04);
+}
+
+.open-to-learn svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+
+.open-to-learn p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.open-to-learn strong {
+  color: var(--white);
+}
+
 .projects {
   background: #0b100d;
   border-top: 1px solid var(--border);
@@ -456,6 +498,121 @@
 }
 
 .project-links a:hover {
+  color: var(--green);
+}
+
+.projects-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 14px 20px;
+  border: 1px solid rgba(163, 255, 85, 0.4);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.projects-more:hover {
+  background: rgba(163, 255, 85, 0.1);
+  transform: translateY(-3px);
+}
+
+.hackathons {
+  background: radial-gradient(
+    ellipse at 15% 20%,
+    rgba(163, 255, 85, 0.06),
+    transparent 60%
+  );
+}
+
+.hackathon-list {
+  display: grid;
+  gap: 20px;
+  max-width: 860px;
+}
+
+.hackathon-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid rgba(163, 255, 85, 0.35);
+  transition: 0.3s;
+}
+
+.hackathon-card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+}
+
+.hackathon-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  color: var(--green);
+  background: rgba(163, 255, 85, 0.08);
+  border: 1px solid rgba(163, 255, 85, 0.3);
+}
+
+.hackathon-result {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hackathon-details h3 {
+  font-size: 27px;
+  margin: 10px 0 5px;
+}
+
+.hackathon-place {
+  color: var(--white);
+  font-size: 13px;
+}
+
+.hackathon-place span {
+  color: var(--muted);
+}
+
+.hackathon-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 16px;
+  max-width: 640px;
+}
+
+.hackathon-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.hackathon-tags span {
+  color: var(--green);
+  background: rgba(163, 255, 85, 0.07);
+  padding: 6px 9px;
+  font-size: 10px;
+}
+
+.hackathon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 24px;
+  color: var(--white);
+  font-size: 12px;
+}
+
+.hackathon-link:hover {
   color: var(--green);
 }
 
@@ -543,6 +700,16 @@
 
 .back-top:hover {
   color: var(--green);
+}
+
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 19px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -643,6 +810,17 @@
   .skills-grid,
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hackathon-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px;
+  }
+
+  .open-to-learn {
+    align-items: flex-start;
+    padding: 18px;
   }
 
   .section-heading h2,

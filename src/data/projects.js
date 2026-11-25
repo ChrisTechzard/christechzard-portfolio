@@ -24,7 +24,34 @@ export const projects = [
     category: "Python / Cybersecurity",
     description: "A Python password-vault application in development, exploring encryption, secure credential storage and desktop application development.",
     stack: ["Python", "CustomTkinter", "Scrypt", "Fernet"],
-    github: "",
+    github: "https://github.com/ChrisTechzard/Password-Vault",
+    image: ""
+  },
+  {
+    number: "04",
+    name: "StudyOS",
+    category: "Web Development / AI",
+    description: "A student-centered platform bringing study planning, groups, search and AI-assisted learning into one calm academic home.",
+    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
+    github: "https://github.com/ChrisTechzard/studyos",
+    image: ""
+  },
+  {
+    number: "05",
+    name: "Wednesday",
+    category: "Python / Systems",
+    description: "A local-first, voice-enabled desktop assistant for Linux with on-device AI, desktop controls and private local memory.",
+    stack: ["Python", "Ollama", "SQLite", "Linux"],
+    github: "https://github.com/ChrisTechzard/project-wednesday",
+    image: ""
+  },
+  {
+    number: "06",
+    name: "Gemini Grounding Demo",
+    category: "AI / Web Development",
+    description: "A Next.js demo exploring Gemini answers grounded in live Parallel web search results, alongside a direct Search API view.",
+    stack: ["Next.js", "Gemini", "Parallel Search", "TypeScript"],
+    github: "https://github.com/ChrisTechzard/parallel-gemini-demo",
     image: ""
   }
 ];
