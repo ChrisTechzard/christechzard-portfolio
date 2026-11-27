@@ -61,7 +61,13 @@ export const journey = [
     title: "Hackathons Engaged In",
     place: "iFESTIVAL 2026 · KAAF University",
     description: "Competed in the iFESTIVAL 2026 AI Hackathon at KAAF University with Trinity AI, a computer-vision smart-junction prototype, and placed first. More hackathons and photos will be added here as the journey continues.",
-    images: []
+    images: [
+      "images/journey/first.jpg",
+      "images/journey/IMG-20261120-WA0162.jpg",
+      "images/journey/IMG-20261120-WA0196.jpg",
+      "images/journey/IMG-20261126-WA0048.jpg",
+      "images/journey/IMG-20261126-WA0050-2.jpg",
+    ]
   },
   {
     date: "CURRENT",
