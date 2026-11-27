@@ -14,9 +14,9 @@ export const journey = [
   },
   {
     date: "LEVEL 100",
-    title: "Cyber Security Authority Visit",
-    place: "CSA, Ghana",
-    description: "Visited the Cyber Security Authority to gain insight into cybersecurity, digital safety and Ghana's cybersecurity ecosystem.",
+    title: "National Communications Authority Visit",
+    place: "NCA, Ghana",
+    description: "Visited the National Communications Authority to learn about Ghana's communications sector and regulatory work. We also passed by the Cyber Security Authority and spoke with some of their team about cybersecurity and digital safety.",
     images: ["images/journey/csa.jpg"]
   },
   {
