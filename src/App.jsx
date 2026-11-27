@@ -26,7 +26,7 @@ import { hackathons } from "./data/hackathons";
 const email = "kenchriski0@gmail.com";
 const githubUrl = "https://github.com/ChrisTechzard";
 const cvUrl = `${import.meta.env.BASE_URL}Christopher-Tettey-Omenyo-CV.pdf`;
-const profileImage = `${import.meta.env.BASE_URL}images/Chris.jpg`;
+const profileImage = `${import.meta.env.BASE_URL}images/profile1.png`;
 
 function JourneyCard({ item }) {
   const images = Array.isArray(item.images)
