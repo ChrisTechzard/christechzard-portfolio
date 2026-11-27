@@ -11,7 +11,9 @@
 
 #root {
   width: 100%;
-  overflow: hidden;
+  /* clip keeps decorative overflow hidden without creating a scroll container,
+     so the sticky navbar stays visible while the page scrolls. */
+  overflow: clip;
 }
 
 .skip-link {
